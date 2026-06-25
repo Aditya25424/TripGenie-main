@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password — TripGenie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #2C5F3F;
+      --green-dark: #1e4530;
+      --green-light: #EDF4EF;
+      --green-border: #C2D9C9;
+      --cream: #F7F5F0;
+      --cream-border: #E8E6E0;
+      --card-bg: #FAFAF8;
+      --text-primary: #1a1a18;
+      --text-muted: #666;
+      --text-hint: #999;
+      --white: #ffffff;
+      --error: #A32D2D;
+      --error-bg: #FCEBEB;
+      --error-border: #F09595;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --radius-sm: 7px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Left panel ── */
+    .left-panel {
+      display: none;
+      flex: 1;
+      background: var(--green);
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 64px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      top: -80px; right: -80px;
+    }
+
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+      bottom: 40px; left: -60px;
+    }
+
+    .panel-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-logo-mark {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .panel-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3vw, 46px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-headline em {
+      font-style: italic;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .panel-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      max-width: 340px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 48px;
+    }
+
+    .panel-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-bubble {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    /* ── Right panel ── */
+    .right-panel {
+      flex: 0 0 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 24px;
+      background: var(--white);
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 400px;
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    /* Mobile logo */
+    .mobile-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 36px;
+      justify-content: center;
+    }
+
+    .mobile-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    /* Icon circle */
+    .form-icon {
+      width: 64px; height: 64px;
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 24px;
+    }
+
+    .form-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+      text-align: center;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    /* Info notice */
+    .info-notice {
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--green);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .info-notice-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Input box — original class preserved */
+    .input-box {
+      margin-bottom: 20px;
+    }
+
+    .input-box label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--cream-border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-size: 14px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--card-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-box input::placeholder { color: var(--text-hint); }
+    .input-box input:hover { border-color: #D0CEC8; }
+    .input-box input:focus {
+      border-color: var(--green);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(44,95,63,0.1);
+    }
+
+    /* Submit button — original class preserved */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--green);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: -0.1px;
+    }
+
+    .btn:hover { background: var(--green-dark); }
+    .btn:active { transform: scale(0.99); }
+
+    /* OTP section — original class preserved, display:none preserved */
+    .otp-section {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .otp-boxes {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .otp-boxes input {
+      width: 45px; height: 50px;
+      text-align: center;
+      font-size: 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cream-border);
+      outline: none;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--card-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .otp-boxes input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(44,95,63,0.1);
+      background: var(--white);
+    }
+
+    /* Resend — original class preserved */
+    .resend {
+      font-size: 13px;
+      color: var(--text-hint);
+      cursor: pointer;
+      text-align: center;
+      margin-top: 6px;
+      transition: color 0.2s;
+    }
+
+    .resend:hover { color: var(--green); }
+
+    .resend span { color: var(--green); font-weight: 500; }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 20px;
+      color: var(--text-hint);
+      font-size: 12px;
+    }
+
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px;
+      background: var(--cream-border);
+    }
+
+    /* Back link */
+    .back-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-hint);
+      text-decoration: none;
+      margin-top: 18px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--text-muted); }
+
+    /* Already have account */
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .footer-note a {
+      color: var(--green);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer-note a:hover { color: var(--green-dark); }
+
+    /* Animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Desktop ── */
+    @media (min-width: 768px) {
+      .left-panel { display: flex; }
+      .right-panel { flex: 0 0 480px; padding: 56px 52px; }
+      .mobile-logo { display: none; }
+    }
+
+    @media (min-width: 1100px) {
+      .right-panel { flex: 0 0 520px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left decorative panel (desktop only) -->
+  <div class="left-panel">
+    <div class="panel-logo">
+      <div class="panel-logo-mark">✈</div>
+      TripGenie
+    </div>
+
+    <h1 class="panel-headline">
+      Happens to<br><em>everyone.</em>
+    </h1>
+
+    <p class="panel-sub">
+      Don't worry — recovering your TripGenie account takes less than two minutes. We'll have you back planning your next trip in no time.
+    </p>
+
+    <div class="panel-steps">
+      <div class="panel-step">
+        <div class="step-bubble">1</div>
+        <div class="step-text">
+          <strong>Enter your email</strong>
+          <span>We'll send a one-time verification code to your inbox.</span>
+        </div>
+      </div>
+      <div class="panel-step">
+        <div class="step-bubble">2</div>
+        <div class="step-text">
+          <strong>Check your inbox</strong>
+          <span>A 6-digit OTP will arrive within a few seconds.</span>
+        </div>
+      </div>
+      <div class="panel-step">
+        <div class="step-bubble">3</div>
+        <div class="step-text">
+          <strong>Set a new password</strong>
+          <span>Choose a strong password and get back to your adventures.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="right-panel">
+    <div class="form-wrap">
+
+      <!-- Mobile logo -->
+      <div class="mobile-logo">
+        <div class="mobile-logo-mark">✈</div>
+        TripGenie
+      </div>
+
+      <div class="form-icon">🔑</div>
+
+      <h2 class="form-title">Forgot your password?</h2>
+      <p class="form-subtitle">No worries. Enter your registered email and we'll send you a code to reset it.</p>
+
+      <div class="info-notice">
+        <span class="info-notice-icon">ℹ️</span>
+        Make sure to enter the email address you used when creating your TripGenie account.
+      </div>
+
+      <!-- Backend logic unchanged — action, method, name all preserved -->
+      <form method="POST" action="/forget">
+        <div class="input-box">
+          <label for="email">Email address</label>
+          <input type="email" name="email" id="email" placeholder="you@example.com" required>
+        </div>
+
+        <button type="submit" class="btn">Send verification code →</button>
+      </form>
+
+
+      <a href="/login" class="back-link">← Back to log in</a>
+
+      <div class="footer-note">
+        Remembered it? <a href="/login">Log in</a> &nbsp;·&nbsp; New here? <a href="/signup">Sign up free</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

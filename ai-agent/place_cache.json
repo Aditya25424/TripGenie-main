@@ -1,0 +1,34 @@
+{
+  "katmandu/tribhuvan international airport": {
+    "description": "Tribhuvan International Airport in Kathmandu is Nepal’s primary international gateway, serving as the main entry point for travelers visiting the country’s trekking routes, cultural sites, and Himalayan adventures. To avoid delays, arrive early for immigration and customs, as the airport can get crowded with tourists heading to popular destinations like Everest Base Camp or Kathmandu’s historic Durbar Square.",
+    "image_url": "",
+    "thumbnail_url": "",
+    "wiki_url": "",
+    "source": "ai",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Tribhuvan%20International%20Airport%20Katmandu"
+  },
+  "katmandu/the everest hotel": {
+    "description": "The Everest Hotel in Kathmandu is a historic viewpoint offering panoramic views of the Himalayas, including Mount Everest, making it a popular spot for travelers seeking breathtaking sunrise vistas. To avoid crowds, visit early in the morning and bring warm clothing, as temperatures can be chilly at the elevated location.",
+    "image_url": "",
+    "thumbnail_url": "",
+    "wiki_url": "",
+    "source": "ai",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=The%20Everest%20Hotel%20Katmandu"
+  },
+  "katmandu/kaiser café": {
+    "description": "Kaiser Café is a historic viewpoint in Kathmandu’s Kaiser Mahal area, offering panoramic views of the city and Himalayan peaks, making it a favorite spot for travelers seeking relaxation and photo opportunities. Built in the 1920s by King Mahendra’s father, it blends colonial charm with local culture, and visitors should bring cash as it’s cash-only and lacks ATMs nearby.",
+    "image_url": "",
+    "thumbnail_url": "",
+    "wiki_url": "",
+    "source": "ai",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Kaiser%20Caf%C3%A9%20Katmandu"
+  },
+  "katmandu/kathmandu": {
+    "description": "Kathmandu in Katmandu, India, is a bustling marketplace known for its vibrant street food and local goods, attracting travelers seeking an authentic cultural experience. For the best visit, go early in the morning to avoid crowds and enjoy the lively atmosphere at its peak.",
+    "image_url": "",
+    "thumbnail_url": "",
+    "wiki_url": "",
+    "source": "ai",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Kathmandu%20Katmandu"
+  }
+}
